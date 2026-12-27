@@ -1,0 +1,40 @@
+<section class="pageContainer" aria-labelledby="terraform">
+  <h2 id="terraform">
+    Already using <span class="gradientText">infrastructure as code?</span>
+  </h2>
+  <div class="grid gap-x-12 md:grid-cols-2 md:gap-x-16">
+    <p>
+      Your existing tools can provision the network, load balancer and GPU
+      instances. What should those instances boot from? For example, you could
+      build an Amazon Machine Image (AMI) with Packer and pass its ID to
+      Terraform.
+    </p>
+    <p>
+      Suppose the model runs out of GPU memory. You want to catch that before
+      launching a fleet. With Packer, you can script that check. LVX Deploy
+      loads the model on a GPU and waits for vLLM to pass a health check before
+      saving the image.
+    </p>
+  </div>
+
+  <h3 id="ai">Couldn’t I just build this with AI?</h3>
+
+  <div class="grid gap-12 md:grid-cols-2 md:gap-x-16">
+    <p class="mb-0">
+      Yes. A coding assistant can draft your infrastructure configuration, write
+      an image build script and connect the two in a CI job. You still need to
+      decide which resources to ask for, how they should work together and how
+      to check that the result is safe to use.
+    </p>
+    <p class="mb-0">
+      For example, what happens if you lose your connection during an image
+      build? The GPU worker can keep running in AWS. LVX Deploy records progress
+      so you can{" "}
+      <a href="/docs/03-guides/deploy-resume/">
+        resume watching or cancel the build
+      </a>
+      . That’s one less recovery procedure for your team to write, test and
+      maintain.
+    </p>
+  </div>
+</section>

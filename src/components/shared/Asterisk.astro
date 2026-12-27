@@ -1,0 +1,17 @@
+---
+interface Props {
+  target: string;
+  label: string;
+}
+
+const { target, label } = Astro.props;
+---
+
+<button
+  type="button"
+  popovertarget={target}
+  aria-label={label}
+  class="size-8 cursor-pointer border-0 bg-transparent p-0 align-super text-xl font-bold text-purple-300 underline decoration-dotted underline-offset-4 hover:text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-(--accent)"
+>
+  *
+</button>

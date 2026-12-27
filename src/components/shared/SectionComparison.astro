@@ -1,0 +1,67 @@
+---
+import Asterisk from "./Asterisk.astro";
+import SetupComparisonTable from "./SetupComparisonTable.astro";
+import OperationsComparisonTable from "./OperationsComparisonTable.astro";
+import { buildTime, setupTime } from "./setup-comparison";
+
+const setupTitle = "How we estimate setup time";
+---
+
+<section id="comparison" class="pageContainer" aria-labelledby="compare">
+  <h2 id="compare">What would you have to build yourself?</h2>
+  <p>
+    Getting from a Hugging Face model to an authenticated API takes more than
+    provisioning a GPU.
+    <br />
+    Here’s what goes into a typical AWS deployment and what LVX Deploy handles
+    for you.
+  </p>
+
+  <SetupComparisonTable />
+
+  <h3 class="text-3xl">
+    <span class="gradientText">Save hours</span> of engineering work
+    <Asterisk target="estimate-details" label={setupTitle} />
+  </h3>
+  <p aria-describedby="estimate-note">
+    Even with AI we estimate <strong>{buildTime}</strong> of hands-on work to
+    build a new pipeline vs <strong>{setupTime}</strong> to set up LVX Deploy.
+  </p>
+  <div
+    id="estimate-details"
+    popover="auto"
+    role="note"
+    aria-labelledby="estimate-title"
+    class="estimateDetails"
+  >
+    <div class="mb-3 flex items-center justify-between gap-4">
+      <strong id="estimate-title">{setupTitle}</strong>
+      <button
+        type="button"
+        popovertarget="estimate-details"
+        popovertargetaction="hide"
+        aria-label="Close estimate details"
+      >
+        ×
+      </button>
+    </div>
+    <p id="estimate-note">
+      We assume an experienced AWS engineer uses an AI coding assistant and
+      existing tools to build a pipeline or follows the LVX Deploy quick start.
+      Both estimates assume AWS access, credentials and GPU quota are ready.
+      They exclude time spent waiting for AWS resources, downloads, image builds
+      and service startup. We haven’t benchmarked either workflow. If you
+      already have a pipeline, you may save little or no time.
+    </p>
+  </div>
+
+  <h2 class="mt-16">&hellip;and then you have to maintain it.</h2>
+  <p>
+    Each time you add a feature to your pipeline, you take on the code to test
+    and maintain it.
+    <br />
+    LVX Deploy includes these workflows. Select a task to see how it works.
+  </p>
+
+  <OperationsComparisonTable />
+</section>

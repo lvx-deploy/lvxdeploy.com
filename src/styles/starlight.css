@@ -1,0 +1,143 @@
+@layer base, starlight, theme, components, utilities;
+
+@import "@astrojs/starlight-tailwind";
+@import "tailwindcss/theme.css" layer(theme);
+@import "tailwindcss/utilities.css" layer(utilities);
+@import "./shared.css";
+
+:root {
+  --sl-content-width: 60rem;
+  --sl-text-h1: var(--text-3xl);
+  --sl-text-h2: var(--text-2xl);
+  --sl-text-h3: var(--text-xl);
+  --sl-text-h4: var(--text-lg);
+  --sl-text-h5: var(--text-lg);
+  --sl-text-h6: var(--text-base);
+  --sl-color-accent-low: var(--color-pink-950);
+  --sl-color-accent: var(--color-orange-400);
+  --sl-color-accent-high: var(--color-orange-300);
+  --sl-color-text-accent: var(--lvx-gradient-middle);
+  --lvx-nav-link: var(--color-purple-300);
+  --lvx-body-link: var(--sl-color-accent-high);
+  --lvx-body-link-hover: var(--lvx-gradient-middle);
+  --sl-color-bg: var(--color-lvx-page);
+  --sl-color-bg-nav: var(--color-mauve-900);
+  --sl-color-bg-sidebar: var(--color-mauve-900);
+}
+
+@media (min-width: 50em) {
+  :root {
+    --sl-text-h1: var(--text-4xl);
+    --sl-text-h2: var(--text-3xl);
+    --sl-text-h3: var(--text-2xl);
+    --sl-text-h4: var(--text-xl);
+  }
+}
+
+/* Starlight only uses its sidebar color for the desktop menu. */
+:is(.sidebar-pane, mobile-starlight-toc .dropdown) {
+  background-color: var(--sl-color-bg-sidebar);
+}
+
+.right-sidebar {
+  background-color: var(--sl-color-bg);
+}
+
+.expressive-code .header {
+  @apply bg-gray-900;
+}
+
+.sl-markdown-content a:not(:where(.not-content *)) {
+  color: var(--lvx-body-link);
+  text-decoration-color: color-mix(in srgb, currentColor 45%, transparent);
+  text-underline-offset: 0.15em;
+}
+
+.sl-markdown-content a:not(:where(.not-content *)):is(:hover, :focus-visible) {
+  color: var(--lvx-body-link-hover);
+  text-decoration-color: currentColor;
+}
+
+/* The theme picker no longer follows the social links. */
+.right-group .social-icons::after {
+  content: none;
+}
+
+site-search [data-open-modal],
+site-search .pagefind-ui__search-input {
+  border-radius: 0;
+}
+
+:is(.sidebar-pane .top-level, starlight-toc, mobile-starlight-toc) a {
+  color: var(--color-gray-300);
+  text-decoration: none;
+}
+
+:is(.sidebar-pane .top-level, starlight-toc, mobile-starlight-toc)
+  a:not([aria-current]):is(:hover, :focus-visible) {
+  color: var(--lvx-nav-link);
+  background-color: color-mix(
+    in srgb,
+    var(--sl-color-bg-sidebar) 95%,
+    var(--color-white)
+  );
+}
+
+:is(.sidebar-pane .top-level, starlight-toc, mobile-starlight-toc)
+  a:is([aria-current="page"], [aria-current="true"]) {
+  border-radius: 0;
+  color: var(--color-white);
+  background-color: color-mix(
+    in srgb,
+    var(--sl-color-bg-sidebar) 90%,
+    var(--color-white)
+  );
+  background-image: var(--lvx-gradient);
+  background-position: bottom;
+  background-size: 100% 2px;
+  background-repeat: no-repeat;
+}
+
+.pagination-links .link-title,
+.pagination-links svg {
+  color: var(--lvx-nav-link);
+}
+
+.pagination-links a {
+  gap: --spacing(3);
+  color: var(--lvx-gradient-end);
+  border-color: color-mix(in srgb, var(--sl-color-bg) 72%, var(--lvx-nav-link));
+  border-radius: 0;
+  box-shadow: none;
+  font-family: var(--font-mono);
+  font-size: var(--text-xs);
+}
+
+.pagination-links .link-title {
+  font-family: var(--font-sans);
+  font-size: var(--text-lg);
+  font-weight: var(--font-weight-semibold);
+  text-wrap: balance;
+}
+
+.pagination-links a:is(:hover, :focus-visible) {
+  background-color: color-mix(
+    in srgb,
+    var(--sl-color-bg) 94%,
+    var(--lvx-nav-link)
+  );
+  border-color: var(--lvx-nav-link);
+}
+
+.docs-site-title a {
+  color: var(--sl-color-accent-high);
+  white-space: nowrap;
+}
+
+@supports (background-clip: text) {
+  .docs-site-title a {
+    background-image: var(--lvx-gradient);
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+}

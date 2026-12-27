@@ -1,0 +1,27 @@
+---
+import { terminalPalette, type TerminalText } from "./terminal-transcript";
+
+interface Props {
+  text: TerminalText;
+}
+
+const { text } = Astro.props;
+---
+
+{typeof text === "string"
+  ? text
+  : text.map((part) => {
+      if (typeof part === "string") return part;
+      const { color, text } = part;
+      const foreground = color.startsWith("#")
+        ? color
+        : terminalPalette[color as keyof typeof terminalPalette];
+      return (
+        <span
+          class:list={{ "font-bold": color === "heading" }}
+          style={{ color: foreground }}
+        >
+          {text}
+        </span>
+      );
+    })}

@@ -1,0 +1,31 @@
+---
+import MarketingLayout from "../layouts/MarketingLayout.astro";
+import SectionHero from "../components/why-lvx-deploy/SectionHero.astro";
+import SectionStandalone from "../components/why-lvx-deploy/SectionStandalone.astro";
+import SectionInfrastructureAsCode from "../components/why-lvx-deploy/SectionInfrastructureAsCode.astro";
+import SectionComparison from "../components/shared/SectionComparison.astro";
+import SectionAfterDeployment from "../components/why-lvx-deploy/SectionAfterDeployment.astro";
+import SectionPipelineChoice from "../components/why-lvx-deploy/SectionPipelineChoice.astro";
+import SectionLearn from "../components/why-lvx-deploy/SectionLearn.astro";
+import SectionCTA from "../components/shared/SectionCTA.astro";
+---
+
+<MarketingLayout
+  title="Why LVX Deploy? — Building a model API on AWS"
+  description="Compare LVX Deploy with building your own AWS inference pipeline using infrastructure as code and AI assistance. See how setup and ongoing operations differ."
+>
+  <SectionHero />
+  <SectionStandalone />
+  <div class="bg-mauve-900">
+    <SectionInfrastructureAsCode />
+  </div>
+  <SectionComparison />
+  <div class="bg-mauve-900">
+    <SectionAfterDeployment />
+  </div>
+  <SectionPipelineChoice />
+  <div class="bg-mauve-900">
+    <SectionLearn />
+  </div>
+  <SectionCTA />
+</MarketingLayout>

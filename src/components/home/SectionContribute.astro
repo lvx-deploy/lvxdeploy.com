@@ -1,0 +1,76 @@
+---
+import goImg from "../../assets/images/gopher-demo.gif";
+import source from "../../../docs-source.json";
+
+const links = [
+  {
+    title: "Explore the source",
+    href: source.browserUrl,
+  },
+  {
+    title: "Report an issue",
+    href: `${source.browserUrl}/issues`,
+  },
+  {
+    title: "Contribute",
+    href: `${source.browserUrl}/blob/${source.editBranch}/CONTRIBUTING.md`,
+  },
+];
+---
+
+<div class="bg-mauve-900">
+  <section
+    class="borderBottom pageContainer grid gap-y-10 md:grid-cols-3 md:gap-x-10 lg:gap-x-20"
+    aria-labelledby="contribute"
+  >
+    <div>
+      <img
+        src={goImg.src}
+        width={goImg.width}
+        height={goImg.height}
+        alt="Powered by Go, the gopher mascot is running and jumping"
+        loading="lazy"
+        class="h-auto w-88 max-w-full"
+      />
+      <p class="eyebrow">Powered by Go</p>
+    </div>
+    <div class="flow-root min-w-0 md:col-span-2">
+      <h2 id="contribute">
+        Read it. Run it.
+        <br />
+        <span class="gradientText">Help shape it</span>.
+      </h2>
+      <h3>
+        LVX Deploy is <span class="gradientText">open source</span> under{" "}
+        <a href="https://www.apache.org/licenses/LICENSE-2.0" target="_blank">
+          Apache License 2.0
+        </a>
+      </h3>
+
+      <div class="mb-6">
+        <p>
+          LVX Deploy is pre-release. Inspect the code, compile it yourself, or
+          contribute a change.
+        </p>
+        <p>
+          Found a setting that fixed a failed build?{" "}
+          <a href="/docs/02-deployment/04-models-and-images/#reuse-fixes-from-successful-retries">
+            Preview a contribution
+          </a>{" "}
+          for the Community catalog. You decide what to share on GitHub.
+        </p>
+      </div>
+      <div class="flex flex-wrap gap-12">
+        {links.map((link) => (
+          <a
+            class="inline-flex items-center gap-2"
+            href={link.href}
+            target="_blank"
+          >
+            {link.title} <span aria-hidden="true">↗</span>
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
+</div>

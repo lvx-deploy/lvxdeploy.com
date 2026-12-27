@@ -1,0 +1,33 @@
+<section class="pageContainer" aria-labelledby="later">
+  <div class="grid gap-12 md:grid-cols-2 md:gap-16">
+    <h2 id="later" class="mb-0">
+      After the <span class="gradientText">first request</span>
+    </h2>
+    <div>
+      <h3>Done testing for the day?</h3>
+      <p class="mb-8">
+        <a href="/docs/02-deployment/10-scaling-services/">
+          Scale the service to zero
+        </a>{" "}
+        and start it again tomorrow from the same image. Storage and networking
+        can still incur charges while the GPUs are off.
+      </p>
+      <h3>Trying a different model?</h3>
+      <p class="mb-8">
+        Build a new image and start a second service. You can{" "}
+        <a href="/docs/03-guides/endpoint-service-cutover/">
+          switch the existing endpoint
+        </a>{" "}
+        and keep the same URL and keys. Keep the old service running until
+        you’ve verified the switch. Authentication checks during cutover haven’t
+        been validated under live traffic, so plan for retries.
+      </p>
+      <h3>Finished with the project?</h3>
+      <p class="mb-0">
+        <a href="/docs/02-deployment/12-project-teardown/">Plan the teardown</a>{" "}
+        and review the resources before confirming deletion. LVX Deploy removes
+        them in dependency order.
+      </p>
+    </div>
+  </div>
+</section>

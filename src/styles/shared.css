@@ -1,0 +1,15 @@
+@theme {
+  --color-lvx-page: #111111;
+}
+
+:root {
+  --lvx-gradient-start: #ff11ff;
+  --lvx-gradient-middle: #ff8800;
+  --lvx-gradient-end: #ffff00;
+  --lvx-gradient: linear-gradient(
+    90deg,
+    var(--lvx-gradient-start) 0%,
+    var(--lvx-gradient-middle) 33%,
+    var(--lvx-gradient-end) 67%
+  );
+}

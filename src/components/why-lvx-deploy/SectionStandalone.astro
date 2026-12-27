@@ -1,0 +1,63 @@
+---
+const noPoints = [
+  {
+    title: "No Kubernetes",
+    description:
+      "Your model runs directly on EC2 GPU instances. There’s no cluster to set up or upgrade.",
+  },
+  {
+    title: "No management servers",
+    description:
+      "You don’t need to host or maintain a separate control plane for deployments.",
+  },
+  {
+    title: "No background daemon",
+    description:
+      "Run the CLI when you want to check on your deployment or make changes.",
+  },
+  {
+    title: "No LVX account",
+    description:
+      "Use your existing AWS credentials to deploy directly to your account.",
+  },
+];
+---
+
+<section
+  class="pageContainer grid gap-10 border-t border-(--line) lg:grid-cols-2 xl:gap-20"
+  aria-labelledby="orchestration"
+>
+  <div>
+    <h2 id="orchestration" class="max-[375px]:text-[9vw]">
+      <span class="gradientText">Deploy your model.</span>
+      <br />
+      Close your terminal.
+    </h2>
+    <p>
+      Run <code>lvx deploy</code> to provision inference infrastructure in your
+      AWS account. The deployment engine runs locally, reads your project files,
+      applies changes to AWS and saves progress in your project directory.
+    </p>
+    <p>
+      Once deployment is complete, your API keeps serving requests even when
+      your computer is off. An AWS Application Load Balancer routes requests to
+      GPU instances running vLLM. EC2 Auto Scaling can replace an unhealthy
+      instance using the image you built.
+    </p>
+    <a href="/docs/03-guides/core-concepts/#architecture-at-a-glance">
+      See the architecture diagram <span aria-hidden="true">↗</span>
+    </a>
+  </div>
+  <dl class="m-0 grid gap-16 sm:grid-cols-2">
+    {noPoints.map((point) => (
+      <div>
+        <dt>
+          <h3>{point.title}</h3>
+        </dt>
+        <dd class="m-0">
+          <p>{point.description}</p>
+        </dd>
+      </div>
+    ))}
+  </dl>
+</section>

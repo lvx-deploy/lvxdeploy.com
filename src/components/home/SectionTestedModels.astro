@@ -1,0 +1,39 @@
+---
+import { Image } from "astro:assets";
+import gemmaLogo from "../../assets/images/logos/models/gemma.webp";
+import metaLogo from "../../assets/images/logos/models/meta.webp";
+import mistralLogo from "../../assets/images/logos/models/mistral.webp";
+import qwenLogo from "../../assets/images/logos/models/qwen.webp";
+
+const models = [
+  { name: "Qwen", logo: qwenLogo },
+  { name: "Ministral", logo: mistralLogo },
+  { name: "Llama", logo: metaLogo },
+  { name: "Gemma", logo: gemmaLogo },
+];
+---
+
+<section
+  class="pageContainer grid justify-items-center gap-6 border-y border-(--line) py-6 lg:grid-cols-[auto_1fr_auto] lg:items-center lg:gap-6"
+  aria-labelledby="tested-models-title"
+>
+  <h2 id="tested-models-title" class="m-0 text-sm font-medium">
+    Models we’ve deployed in testing
+  </h2>
+  <ul class="m-0 grid w-full max-w-64 list-none grid-cols-2 gap-x-4 gap-y-6 p-0 md:max-w-xl md:grid-cols-4">
+    {models.map(({ name, logo }) => (
+      <li class="flex items-center gap-4 md:justify-center">
+        <Image
+          src={logo}
+          alt=""
+          densities={[1, 2]}
+          class="size-10 shrink-0 rounded-md"
+        />
+        <span class="font-mono text-sm">{name}</span>
+      </li>
+    ))}
+  </ul>
+  <a class="text-sm" href="/docs/05-references/tested-deployments/">
+    See tested configurations <span aria-hidden="true">↗</span>
+  </a>
+</section>

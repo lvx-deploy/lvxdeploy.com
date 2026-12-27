@@ -1,0 +1,291 @@
+---
+import NetworkIcon from "../../assets/icons/lucide/network.svg";
+import PackageIcon from "../../assets/icons/lucide/package.svg";
+import ServerIcon from "../../assets/icons/lucide/server.svg";
+import GlobeIcon from "../../assets/icons/lucide/globe.svg";
+import KeyRoundIcon from "../../assets/icons/lucide/key-round.svg";
+import InfoIcon from "../../assets/icons/lucide/info.svg";
+
+const concepts = [
+  {
+    title: "Network",
+    icon: NetworkIcon,
+    color: "text-fuchsia-500",
+    description:
+      "A shared foundation for your project’s AWS resources, plus an edge that connects your services to the internet. You can disable the edge when it’s not needed to reduce costs.",
+    resourceGroups: [
+      {
+        title: "Network foundation",
+        resources: [
+          "VPC",
+          "Public and private subnets",
+          "Internet gateway and public route tables",
+        ],
+      },
+      {
+        title: "Network edge",
+        resources: [
+          "Shared internet-facing ALB and listeners",
+          "Shared security groups",
+          "NAT gateways and private route tables",
+          "AWS WAF (optional)",
+        ],
+      },
+    ],
+  },
+  {
+    title: "Image",
+    icon: PackageIcon,
+    color: "text-pink-500",
+    description:
+      "LVX Deploy starts the model and checks inference before saving the launch image. Each new instance boots with the same model and runtime already in place.",
+    resources: [
+      "Hugging Face model download and staging",
+      "Runtime pull-through cache",
+      "lvx-auth sidecar binary for API authentication",
+      "Ephemeral EC2 image-build worker",
+      "Amazon Machine Image (AMI)",
+    ],
+  },
+  {
+    title: "Service",
+    icon: ServerIcon,
+    color: "text-orange-600",
+    description:
+      "Runs your image on GPU instances in your AWS account. You can change the number of instances or scale to zero to stop GPU instances when you don’t need an API; restore capacity to serve requests again.",
+    resources: [
+      "EC2 GPU instances",
+      "Auto scaling group",
+      "Launch template",
+      "Load balancer target group",
+      "Auth manifest",
+    ],
+  },
+  {
+    title: "Endpoint",
+    icon: GlobeIcon,
+    color: "text-amber-500",
+    description:
+      "Use the load balancer’s HTTP address or a custom HTTPS domain. When a replacement service is healthy, point the endpoint at it. Your clients keep the same URL and API keys.",
+    resources: [
+      "Routing on the project’s shared load balancer",
+      "HTTPS certificate for a custom hostname (optional)",
+    ],
+  },
+  {
+    title: "Key",
+    icon: KeyRoundIcon,
+    color: "text-yellow-300",
+    description:
+      "A bearer token for an endpoint, stored in AWS Secrets Manager. Easily create, rotate, or delete keys to manage client access. <code>lvx deploy</code> updates the auth manifest files for your services automatically.",
+    resources: [
+      "AWS Secrets Manager secret",
+      "Automatic updates to the service’s auth manifest",
+    ],
+  },
+];
+---
+
+<div class="bg-mauve-900">
+  <section
+    class="pageContainer grid grid-cols-1 items-center gap-y-10 md:grid-cols-2 md:gap-x-20 lg:gap-x-30"
+    aria-labelledby="concepts"
+  >
+    <div>
+      <h2 id="concepts">
+        <span class="gradientText">Cloud expertise</span> built-in
+      </h2>
+      <div class="mb-8">
+        <p>
+          Running a model on a GPU is only part of building an API on AWS. How
+          do you route requests to healthy instances? What happens if an
+          instance fails? How do you control who can use your API?
+        </p>
+        <p>
+          LVX Deploy groups the AWS resources behind your API into five
+          components. Configure each component with the CLI, and LVX Deploy
+          creates and connects the resources in your cloud account.
+        </p>
+        <p>
+          Expecting more traffic on launch day? Scale your{" "}
+          <strong>service</strong> from one GPU instance to two and run{" "}
+          <code>lvx deploy</code>. The second instance boots from your existing{" "}
+          <strong>image</strong>. Once it passes its health checks, the load
+          balancer starts sending it requests. Your app keeps using the same{" "}
+          <strong>endpoint</strong>.
+        </p>
+      </div>
+      <div>
+        <p>
+          <a href="/why-lvx-deploy/#compare">
+            What you'd have to build yourself <span aria-hidden="true">↗</span>
+          </a>
+        </p>
+        <p>
+          <a href="/docs/03-guides/core-concepts/">
+            Read more about core concepts <span aria-hidden="true">↗</span>
+          </a>
+        </p>
+      </div>
+    </div>
+    <div>
+      <ul class="list-none space-y-4 p-0">
+        {concepts.map((concept) => (
+          <li class="flex items-start gap-6">
+            <concept.icon
+              aria-hidden="true"
+              focusable="false"
+              class:list={["h-10 w-10 shrink-0", concept.color]}
+            />
+            <div>
+              <h4>
+                <button
+                  type="button"
+                  data-concept
+                  class:list={[
+                    "cursor-pointer border-0 bg-transparent p-0 underline decoration-dotted underline-offset-6 [font:inherit] hover:decoration-solid focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-(--accent)",
+                    concept.color,
+                  ]}
+                  popovertarget={`resources-${concept.title.toLowerCase()}`}
+                  aria-label={`${concept.title}: show AWS resources`}
+                >
+                  {concept.title}{" "}
+                  <InfoIcon
+                    class="inline-block h-4 w-4"
+                    aria-hidden="true"
+                    focusable="false"
+                  />
+                </button>
+              </h4>
+              <div
+                id={`resources-${concept.title.toLowerCase()}`}
+                class="concept-popover box-border w-100 max-w-[calc(100vw-2rem)] overflow-auto border border-(--border) bg-black p-6 shadow-[12px_12px_0_#66445533]"
+                popover="auto"
+                aria-label={`${concept.title} cloud resources`}
+              >
+                <p class="font-bold">Key resources:</p>
+                {concept.resourceGroups ? (
+                  concept.resourceGroups.map((group) => (
+                    <div class="mb-4 last:mb-0">
+                      <p class="mb-2 text-sm font-bold">{group.title}</p>
+                      <ul class="my-0 list-disc pl-5 leading-6">
+                        {group.resources.map((resource) => (
+                          <li>{resource}</li>
+                        ))}
+                      </ul>
+                    </div>
+                  ))
+                ) : (
+                  <ul class="my-0 list-disc pl-5 leading-6">
+                    {concept.resources?.map((resource) => (
+                      <li>{resource}</li>
+                    ))}
+                  </ul>
+                )}
+              </div>
+              <p set:html={concept.description} />
+            </div>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+</div>
+
+<script>
+  document
+    .querySelectorAll<HTMLButtonElement>("[data-concept]")
+    .forEach((button) => {
+      const popover = button.popoverTargetElement;
+      if (!(popover instanceof HTMLElement)) return;
+
+      let preview = false;
+      let closeTimer: number;
+
+      button.addEventListener("pointerenter", (event) => {
+        if (event.pointerType !== "mouse") return;
+        clearTimeout(closeTimer);
+        if (popover.matches(":popover-open")) return;
+        popover.showPopover({ source: button });
+        preview = true;
+      });
+
+      // A click keeps the preview open until the next click or Escape.
+      button.addEventListener("click", (event) => {
+        if (preview) {
+          event.preventDefault();
+          preview = false;
+        }
+      });
+      popover.addEventListener("beforetoggle", (event) => {
+        if (event.newState === "closed") {
+          preview = false;
+          return;
+        }
+
+        // Older mobile browsers need the button's document coordinates.
+        if (!CSS.supports("position-area: bottom")) {
+          const { top, bottom } = button.getBoundingClientRect();
+          const below = window.innerHeight - bottom;
+          const above = below < 192 && top > below;
+          const edge = above ? top - 8 : bottom + 8;
+          popover.style.setProperty(
+            "--panel-top",
+            `${window.scrollY + edge}px`,
+          );
+          popover.style.setProperty("--panel-offset", above ? "-100%" : "0%");
+          popover.style.setProperty(
+            "--panel-height",
+            `${(above ? top : below) - 16}px`,
+          );
+        }
+      });
+
+      const closePreview = () => {
+        if (!preview) return;
+        closeTimer = window.setTimeout(() => {
+          if (preview) popover.hidePopover();
+        }, 180);
+      };
+
+      button.addEventListener("pointerleave", closePreview);
+      popover.addEventListener("pointerenter", () => clearTimeout(closeTimer));
+      popover.addEventListener("pointerleave", closePreview);
+    });
+</script>
+
+<style>
+  @supports not (position-area: bottom) {
+    @media (width < 54rem) {
+      .concept-popover {
+        position: absolute;
+        inset: var(--panel-top) 0 auto;
+        margin: 0 auto;
+        translate: 0 var(--panel-offset);
+        max-height: var(--panel-height);
+      }
+    }
+  }
+
+  @supports (position-area: bottom) {
+    .concept-popover {
+      inset: auto;
+    }
+
+    @media (width < 54rem) {
+      .concept-popover {
+        position-area: bottom span-all;
+        position-try-fallbacks: flip-block;
+        margin: 0.5rem 1rem;
+        max-height: max(11rem, 100% - 1rem);
+      }
+    }
+
+    @media (min-width: 54rem) {
+      .concept-popover {
+        position-area: left;
+        margin: 0 0.5rem 0 0;
+      }
+    }
+  }
+</style>

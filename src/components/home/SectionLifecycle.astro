@@ -1,0 +1,348 @@
+---
+import TerminalWindow from "../terminal/TerminalWindow.astro";
+import { paint, type TerminalEntry } from "../terminal/terminal-transcript";
+
+const added = paint("+", "added");
+const changed = paint("~", "changed");
+const unchanged = (text: string) => [paint(text, "unchanged")];
+
+const lifeCycle = [
+  {
+    number: "01",
+    title: "Define your API",
+    text: "Define your network edge and model image in a local plan. Connect a service to that image, give it an endpoint, and assign a key for client access.",
+    link: "/docs/01-getting-started/03-quick-start/",
+    label: "Follow the quick start",
+    terminal: [
+      { kind: "command", text: "lvx network edge add" },
+      {
+        kind: "output",
+        lines: [unchanged("...")],
+      },
+      {
+        kind: "command",
+        text: "lvx image add google/gemma-4-E4B-it --name my-gemma4-img",
+      },
+      {
+        kind: "output",
+        lines: [unchanged("...")],
+      },
+      {
+        kind: "command",
+        text: "lvx service add my-gemma4-img --name my-gemma4-service --instance-type g6e.2xlarge",
+      },
+      {
+        kind: "output",
+        lines: [unchanged("...")],
+      },
+      {
+        kind: "command",
+        text: "lvx endpoint add my-gemma4-service --name my-gemma4-endpoint",
+      },
+      {
+        kind: "output",
+        lines: [unchanged("...")],
+      },
+      {
+        kind: "command",
+        text: "lvx key add my-gemma4-endpoint --name my-gemma4-key",
+      },
+      {
+        kind: "output",
+        lines: [
+          [paint("[✓] New key added to lvx-plan.yaml:", "added")],
+          "",
+          [added, " name: my-key-1"],
+          [added, " id: key-a1b2c3d4"],
+          [added, " on_deploy: CREATE"],
+          [added, " endpoint_id: ept-a1b2c3d4"],
+          [added, " rate_limit_per_min: 60"],
+          "",
+          [paint("Run `lvx plan` to review your planned changes", "hint")],
+          "",
+          [
+            paint(
+              "Run `lvx deploy` to deploy those changes to your cloud",
+              "hint",
+            ),
+          ],
+          "",
+        ],
+      },
+      { kind: "command", text: "lvx deploy", pauseBeforeMs: 900 },
+    ],
+  },
+  {
+    number: "02",
+    title: "Review the plan, then deploy",
+    text: "LVX Deploy works out the dependency order. Review which resources it will create, update, or remove before you deploy the plan.",
+    link: "/docs/02-deployment/08-plan-and-deploy/",
+    label: "Explore plan and deploy",
+    terminal: [
+      { kind: "command", text: "lvx plan" },
+      {
+        kind: "output",
+        lines: [
+          [paint("LVX Deploy Plan", "heading")],
+          [paint("lvx-test4 (prj-kffamz86) • AWS us-east-1", "context")],
+          "",
+          [paint("Plan Diff Summary", "heading")],
+          "",
+          "  Create service",
+          ["  ", added, " name: my-gemma4-service"],
+          ["  ", added, " image_id: img-a1b2c3d4"],
+          unchanged("..."),
+          "",
+          [paint("Order of Operations", "heading")],
+          "",
+          "  1/8 Create network foundation",
+          "  2/8 Create project storage bucket",
+          "  3/8 Upload lvx-auth sidecar binaries to project storage",
+          "  4/8 Build image my-gemma4-img (img-a1b2c3d4)",
+          "  5/8 Create network edge",
+          "  6/8 Create service my-gemma4-service (srv-a1b2c3d4)",
+          "  7/8 Create endpoint my-gemma4-endpoint (ept-a1b2c3d4)",
+          "  8/8 Create key my-key-1 (key-a1b2c3d4)",
+          "",
+          ["Result: ", paint("PENDING", "warning"), " (8 operations)"],
+          unchanged("..."),
+        ],
+      },
+      { kind: "command", text: "lvx deploy", pauseBeforeMs: 900 },
+    ],
+  },
+  {
+    number: "03",
+    title: "Manage access as your app grows",
+    text: "Rotate the key for your running endpoint. Deploy the rotation, then update your clients with the new bearer token.",
+    link: "/docs/03-guides/keys-and-auth/",
+    label: "Manage endpoint keys",
+    terminal: [
+      { kind: "command", text: "lvx key rotate my-key-1" },
+      {
+        kind: "output",
+        lines: [
+          [
+            paint(
+              "[✓] Key my-key-1 (key-a1b2c3d4) planned for rotation in lvx-plan.yaml:",
+              "added",
+            ),
+          ],
+          "",
+          unchanged("  name: my-key-1"),
+          unchanged("  id: key-89wdefyd"),
+          [added, " on_deploy: ROTATE"],
+          unchanged("  endpoint_id: ept-039udg0d"),
+          unchanged("  rate_limit_per_min: 60"),
+          "",
+          [
+            paint(
+              "(ℹ) On next deploy, lvx-auth will reload the allowlist (SSM signal when available, otherwise within ~30s via poll). The previous API key will stop working once the sidecar reloads.",
+              "hint",
+            ),
+          ],
+          "",
+          [paint("Run `lvx plan` to review your planned changes", "hint")],
+          "",
+          [
+            paint(
+              "Run `lvx deploy` to deploy those changes to your cloud",
+              "hint",
+            ),
+          ],
+          "",
+        ],
+      },
+      { kind: "command", text: "lvx deploy", pauseBeforeMs: 900 },
+    ],
+  },
+  {
+    number: "04",
+    title: "Scale down. Spin back up.",
+    text: "Stop GPU instances when your API is idle. When you need it again, restore capacity on the same service using the image you already built.",
+    link: "/docs/02-deployment/10-scaling-services/",
+    label: "Manage idle costs",
+    terminal: [
+      {
+        kind: "note",
+        text: "# Scale down to zero to stop GPU instances and reduce costs",
+        pauseBeforeMs: 900,
+      },
+      {
+        kind: "command",
+        text: "lvx service edit my-gemma4-service --min-instances 0 --max-instances 0",
+      },
+      {
+        kind: "output",
+        lines: [
+          [
+            paint(
+              "[✓] Service my-gemma4-service (srv-a1b2c3d4) edited in lvx-plan.yaml:",
+              "added",
+            ),
+          ],
+          "",
+          unchanged("  name: my-gemma4-service"),
+          unchanged("  image_id: img-a1b2c3d4"),
+          unchanged("  scaling:"),
+          [changed, "   min_instances: 1 -> 0"],
+          [changed, "   max_instances: 1 -> 0"],
+          unchanged("..."),
+        ],
+      },
+      { kind: "command", text: "lvx deploy", pauseBeforeMs: 900 },
+      { kind: "note", text: "" },
+      {
+        kind: "note",
+        text: "# Later, bring the service back online",
+        pauseBeforeMs: 900,
+      },
+      {
+        kind: "command",
+        text: "lvx service edit srv-a1b2c3d4 --min-instances 3 --max-instances 8",
+      },
+      {
+        kind: "output",
+        lines: [
+          [
+            paint(
+              "[✓] Service my-gemma4-service (srv-a1b2c3d4) edited in lvx-plan.yaml:",
+              "added",
+            ),
+          ],
+          unchanged("  name: my-gemma4-service"),
+          unchanged("  image_id: img-a1b2c3d4"),
+          unchanged("  scaling:"),
+          [changed, "   min_instances: 0 -> 3"],
+          [changed, "   max_instances: 0 -> 8"],
+          unchanged("..."),
+        ],
+      },
+      { kind: "command", text: "lvx deploy", pauseBeforeMs: 900 },
+    ],
+  },
+] satisfies {
+  number: string;
+  title: string;
+  text: string;
+  link: string;
+  label: string;
+  terminal: TerminalEntry[];
+}[];
+---
+
+<section
+  class="pageContainer grid grid-cols-1 gap-x-20 md:grid-cols-2 lg:gap-x-30"
+  aria-labelledby="lifecycle"
+  data-lifecycle
+>
+  <div class="order-last md:order-first">
+    {lifeCycle.map((step, index) => (
+      <article
+        class:list={[
+          "flex gap-6 border-t border-(--line) px-5 py-7 first:border-t-0",
+          { "bg-mauve-900": index === 0 },
+        ]}
+        data-step={index}
+      >
+        <span class="eyebrow pt-2">{step.number}</span>
+        <div class="min-w-0">
+          <h4>{step.title}</h4>
+          <p>{step.text}</p>
+          <div class="flex justify-between">
+            <a href={step.link}>
+              {step.label} <span aria-hidden="true">↗</span>
+            </a>
+            <button
+              type="button"
+              class="lifecycle-select text-muted ml-4 cursor-pointer border-0 bg-transparent p-0 text-xs underline decoration-dotted underline-offset-4 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-(--accent)"
+              data-select-step={index}
+              aria-pressed={index === 0 ? "true" : "false"}
+              hidden
+            >
+              Show example <span class="sr-only">for {step.title}</span>
+            </button>
+          </div>
+
+          <div
+            class="mt-5 md:hidden"
+            data-mobile-preview={index}
+            hidden={index !== 0}
+          >
+            <TerminalWindow
+              transcript={step.terminal}
+              label={`Terminal example: ${step.title}`}
+            />
+          </div>
+        </div>
+      </article>
+    ))}
+  </div>
+  <div>
+    <h2 id="lifecycle">
+      <span class="gradientText">Simple, repeatable orchestration</span>
+      <br />
+      is just the beginning
+    </h2>
+    <h3>Lifecycle management of your API from planning to teardown</h3>
+    <div class="sticky top-8 mt-10 hidden md:block">
+      {lifeCycle.map((step, index) => (
+        <div data-desktop-preview={index} hidden={index !== 0}>
+          <TerminalWindow
+            transcript={step.terminal}
+            label={`Terminal example: ${step.title}`}
+          />
+        </div>
+      ))}
+    </div>
+  </div>
+</section>
+
+<script>
+  document
+    .querySelectorAll<HTMLElement>("[data-lifecycle]")
+    .forEach((section) => {
+      const articles = section.querySelectorAll<HTMLElement>("[data-step]");
+      const buttons =
+        section.querySelectorAll<HTMLButtonElement>("[data-select-step]");
+      const previews = section.querySelectorAll<HTMLElement>(
+        "[data-desktop-preview], [data-mobile-preview]",
+      );
+
+      const selectStep = (index: string | undefined) => {
+        if (index === undefined) return;
+        articles.forEach((article) => {
+          article.classList.toggle(
+            "bg-mauve-900",
+            article.dataset.step === index,
+          );
+        });
+        previews.forEach((preview) => {
+          preview.hidden =
+            (preview.dataset.desktopPreview ??
+              preview.dataset.mobilePreview) !== index;
+        });
+        buttons.forEach((button) => {
+          button.setAttribute(
+            "aria-pressed",
+            String(button.dataset.selectStep === index),
+          );
+        });
+      };
+
+      buttons.forEach((button) => {
+        button.hidden = false;
+        button.addEventListener("click", () =>
+          selectStep(button.dataset.selectStep),
+        );
+      });
+      articles.forEach((article) => {
+        article.addEventListener("pointerenter", (event) => {
+          if (event.pointerType !== "touch") selectStep(article.dataset.step);
+        });
+        article.addEventListener("focusin", () =>
+          selectStep(article.dataset.step),
+        );
+      });
+    });
+</script>

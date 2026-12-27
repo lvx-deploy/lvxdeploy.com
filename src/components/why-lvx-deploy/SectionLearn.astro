@@ -1,0 +1,43 @@
+<section class="pageContainer" aria-labelledby="learn">
+  <h2 id="learn">
+    Already a cloud expert? <span class="gradientText">Save time.</span>
+    <br />
+    Gaining experience? <span class="gradientText">Learn as you deploy.</span>
+  </h2>
+  <h3>
+    The deployment engine lets you run an API before you know how to
+    configure every AWS resource yourself.
+  </h3>
+  <p class="mb-8">
+    Follow the{" "}
+    <a href="/docs/01-getting-started/03-quick-start/">quick start</a> to see
+    how a choice you make in the CLI affects what runs in your AWS account.
+  </p>
+  <div class="grid gap-8 md:grid-cols-2 md:gap-12">
+    <div>
+      <h3>A bigger GPU or more instances?</h3>
+      <p class="mb-0">
+        If the model runs out of GPU memory, adding a second instance won’t
+        help. Each instance loads its own copy of the model. Choose a{" "}
+        <a href="/docs/03-guides/instance-types/#compare-gpu-memory">
+          GPU with enough memory
+        </a>
+        . Once the model fits, adding instances can help serve more requests at
+        once.
+      </p>
+    </div>
+    <div>
+      <h3>See what your choice creates</h3>
+      <p class="mb-0">
+        Run <code>lvx plan</code> to check the instance types for the build and
+        the service. When you’re ready to create billable resources, use{" "}
+        <code class="whitespace-nowrap">lvx deploy --verbose</code>. Follow the{" "}
+        <a href="/docs/05-references/cli-output/#aws-console-links-in-verbose-deploys">
+          AWS console links
+        </a>{" "}
+        to inspect the finished image and the Auto Scaling group that launches
+        your instances.
+      </p>
+    </div>
+  </div>
+</section>

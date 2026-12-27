@@ -1,0 +1,132 @@
+---
+import AwsLogo from "../../assets/images/logos/providers/aws.svg";
+import AzureLogo from "../../assets/images/logos/providers/azure.svg";
+import GoogleCloudLogo from "../../assets/images/logos/providers/google-cloud.svg";
+import RunPodLogo from "../../assets/images/logos/providers/runpod.svg";
+
+const providers = {
+  supported: [{ name: "AWS", Logo: AwsLogo }],
+  planned: [
+    { name: "RunPod", Logo: RunPodLogo },
+    { name: "Microsoft Azure", Logo: AzureLogo },
+    { name: "Google Cloud", Logo: GoogleCloudLogo },
+  ],
+};
+
+const supportedColumns = Math.max(1, Math.min(providers.supported.length, 3));
+const plannedColumns = Math.max(1, Math.min(providers.planned.length, 3));
+---
+
+<section
+  class="pageContainer grid justify-items-center gap-4 border-t border-(--line) py-8 text-center md:grid-cols-[auto_minmax(0,1fr)] md:items-center md:gap-8"
+  aria-labelledby="cloud-providers"
+>
+  <h2 id="cloud-providers" class="m-0 text-xl md:text-left">
+    Cloud Providers
+  </h2>
+
+  <div
+    class="provider-groups grid w-full gap-4"
+    style={`--supported-columns: ${supportedColumns}; --planned-columns: ${plannedColumns}; --total-columns: ${supportedColumns + plannedColumns};`}
+  >
+    <div class="provider-group supported-group grid min-w-0 justify-items-center gap-2">
+      <h3 class="mb-4 text-sm font-medium whitespace-nowrap">
+        Supported today
+      </h3>
+      <ul
+        role="list"
+        class="provider-list m-0 grid w-full list-none grid-cols-[repeat(var(--supported-columns),minmax(0,1fr))] gap-2 p-0"
+      >
+        {providers.supported.map(({ name, Logo }) => (
+          <li class="grid min-w-0 content-start justify-items-center gap-4">
+            <Logo
+              class:list={[
+                "h-10 w-auto max-w-full",
+                { "aws-logo": Logo === AwsLogo },
+              ]}
+              aria-hidden="true"
+              focusable="false"
+            />
+            <span class="font-mono text-xs font-medium sm:text-sm">{name}</span>
+          </li>
+        ))}
+      </ul>
+    </div>
+
+    <div class="provider-group planned-group grid min-w-0 justify-items-center gap-2">
+      <h3 class="mb-4 text-sm font-medium whitespace-nowrap text-(--muted)">
+        Planned integrations
+      </h3>
+      <ul
+        role="list"
+        class="provider-list m-0 grid w-full list-none grid-cols-[repeat(var(--planned-columns),minmax(0,1fr))] gap-2 p-0"
+      >
+        {providers.planned.map(({ name, Logo }) => (
+          <li class="grid min-w-0 content-start justify-items-center gap-4">
+            <Logo
+              class:list={[
+                "h-10 w-auto max-w-full opacity-80 grayscale",
+                { "aws-logo": Logo === AwsLogo },
+              ]}
+              aria-hidden="true"
+              focusable="false"
+            />
+            <span class="font-mono text-xs font-medium text-(--muted) sm:text-sm">
+              {name}
+            </span>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </div>
+</section>
+
+<style>
+  @media (min-width: 48rem) {
+    .provider-groups {
+      grid-template-columns: repeat(var(--total-columns), minmax(0, 1fr));
+      column-gap: 1rem;
+    }
+
+    .provider-group {
+      grid-template-columns: subgrid;
+      column-gap: 1rem;
+    }
+
+    .supported-group {
+      grid-column: span var(--supported-columns);
+    }
+
+    .planned-group {
+      grid-column: span var(--planned-columns);
+      position: relative;
+    }
+
+    .planned-group::before {
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      left: -0.5rem;
+      border-left: 1px solid var(--line);
+      content: "";
+    }
+
+    .provider-group > h3,
+    .provider-list {
+      grid-column: 1 / -1;
+    }
+
+    .provider-list {
+      grid-template-columns: subgrid;
+      column-gap: 1rem;
+    }
+  }
+
+  :global(.aws-logo .globalNav-0225) {
+    fill: #fff;
+  }
+
+  :global(.aws-logo .globalNav-0226) {
+    fill: #f90;
+  }
+</style>

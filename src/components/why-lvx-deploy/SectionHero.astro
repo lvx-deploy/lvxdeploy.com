@@ -1,0 +1,65 @@
+---
+import TerminalWindow from "../terminal/TerminalWindow.astro";
+import type { TerminalEntry } from "../terminal/terminal-transcript";
+
+const transcript = [
+  { kind: "note", text: "# Plan the image and GPU service" },
+  {
+    kind: "command",
+    text: "lvx image add Qwen/Qwen2.5-0.5B-Instruct --name qwen-img",
+  },
+  { kind: "command", text: "lvx network edge add" },
+  { kind: "command", text: "lvx service add qwen-img --name my-api" },
+  { kind: "note", text: "" },
+  { kind: "note", text: "# Give the API a URL and a key" },
+  { kind: "command", text: "lvx endpoint add my-api --name public-api" },
+  { kind: "command", text: "lvx key add public-api --name dev-key" },
+  { kind: "note", text: "" },
+  { kind: "note", text: "# Review changes before creating AWS resources" },
+  { kind: "command", text: "lvx plan" },
+  { kind: "command", text: "lvx deploy" },
+] satisfies TerminalEntry[];
+---
+
+<section
+  class="pageContainer grid items-center gap-12 lg:grid-cols-2 lg:gap-20"
+  aria-labelledby="why"
+>
+  <div>
+    <h1
+      id="why"
+      class="mt-0 mb-8 text-5xl font-bold text-balance sm:text-6xl lg:text-7xl"
+    >
+      Why{" "}
+      <span class="gradientText whitespace-nowrap max-[350px]:text-4xl">
+        LVX Deploy?
+      </span>
+    </h1>
+    <h3 class="mb-8">
+      You’ve picked a model on Hugging Face. Your app needs a URL and an API
+      key. How much infrastructure do you want to build to get there?
+    </h3>
+    <p class="max-w-xl">
+      LVX Deploy is an open-source deployment engine for building and running
+      reusable inference pipelines on AWS. With the <code>lvx</code> CLI,
+      you choose a compatible text-generation model, GPU and access controls.
+      The engine builds the image, starts the service and exposes an
+      authenticated vLLM API in your own AWS account.
+    </p>
+  </div>
+  <div class="min-w-0 [&_.terminal-command]:max-w-[calc(100%-2ch)] [&_.terminal-command]:wrap-anywhere [&_pre]:whitespace-pre-wrap">
+    <TerminalWindow
+      transcript={transcript}
+      label="Plan and deploy an authenticated model API after project setup"
+    />
+    <p class="mt-6 mb-0 text-sm text-mauve-300">
+      Example after{" "}
+      <a href="/docs/01-getting-started/03-quick-start/">project setup</a>. AWS
+      charges apply. The default URL uses HTTP.{" "}
+      <a href="/docs/02-deployment/06-endpoints/#https-with-a-custom-hostname">
+        Set up HTTPS
+      </a>{" "}
+      before sending sensitive data.
+    </p>
+  </div>
+</section>

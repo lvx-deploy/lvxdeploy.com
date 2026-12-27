@@ -1,0 +1,37 @@
+---
+import { setupTasks } from "./setup-comparison";
+---
+
+<table class="comparisonTable">
+  <caption class="sr-only">
+    Setting up an AWS inference pipeline yourself or with LVX Deploy
+  </caption>
+  <thead class="max-md:sr-only">
+    <tr>
+      <th scope="col">Task</th>
+      <th scope="col">Build it yourself</th>
+      <th scope="col">
+        <span class="gradientText">LVX Deploy</span>
+      </th>
+    </tr>
+  </thead>
+  <tbody>
+    {setupTasks.map(({ task, tools, outcome }) => (
+      <tr>
+        <th scope="row">{task}</th>
+        <td>
+          <span class="md:hidden" aria-hidden="true">
+            Build it yourself
+          </span>
+          {tools}
+        </td>
+        <td>
+          <span class="gradientText md:hidden" aria-hidden="true">
+            LVX Deploy
+          </span>
+          {outcome}
+        </td>
+      </tr>
+    ))}
+  </tbody>
+</table>

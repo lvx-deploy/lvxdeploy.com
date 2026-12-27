@@ -1,0 +1,28 @@
+---
+import GitHubIcon from "../../assets/icons/github.svg";
+import source from "../../../docs-source.json";
+
+interface Props {
+  label: string;
+}
+const { label } = Astro.props;
+---
+
+<nav
+  class="flex flex-wrap items-center gap-x-5 gap-y-3 sm:gap-x-8"
+  aria-label={label}
+>
+  <a
+    href="/why-lvx-deploy/"
+    aria-current={
+      Astro.url.pathname === "/why-lvx-deploy/" ? "page" : undefined
+    }
+    class="aria-[current=page]:text-mauve-100"
+  >
+    Why LVX Deploy?
+  </a>
+  <a href="/docs/">Docs</a>
+  <a class="inline-flex items-center gap-2" href={source.browserUrl}>
+    <GitHubIcon /> GitHub
+  </a>
+</nav>

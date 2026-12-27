@@ -1,0 +1,99 @@
+---
+import BlocksIcon from "../../assets/icons/lucide/blocks.svg";
+import LogsIcon from "../../assets/icons/lucide/logs.svg";
+import NetworkIcon from "../../assets/icons/lucide/network.svg";
+import RotateCCWKeyIcon from "../../assets/icons/lucide/rotate-ccw-key.svg";
+import ServerPlusIcon from "../../assets/icons/lucide/server-plus.svg";
+import ShieldCheckIcon from "../../assets/icons/lucide/shield-check.svg";
+
+const features = [
+  {
+    title: "Networking & HTTPS",
+    description:
+      "LVX Deploy provisions a VPC, subnets, security groups, and a shared load balancer in your AWS account. For a custom hostname, it requests an AWS certificate, configures HTTPS, and prints the DNS records to add at your domain registrar.",
+    icon: { file: NetworkIcon, color: "text-fuchsia-700" },
+    link: {
+      text: "Set up HTTPS and DNS",
+      href: "/docs/02-deployment/06-endpoints/#https-with-a-custom-hostname",
+    },
+  },
+  {
+    title: "Image builds & recovery",
+    description:
+      "LVX Deploy packages your model, vLLM, and the lvx-auth proxy in a reusable image. It checks that vLLM can serve the model before saving the image. If startup fails, the CLI suggests what to try for errors it recognizes.",
+    icon: { file: BlocksIcon, color: "text-pink-700" },
+    link: {
+      text: "Build an inference image",
+      href: "/docs/02-deployment/04-models-and-images/",
+    },
+  },
+  {
+    title: "Service autoscaling",
+    description:
+      "Set min and max values for your GPU instance count to enable autoscaling. EC2 Auto Scaling is configured to add or remove instances within that range based on the average number of in-flight chat requests per healthy instance. You can tune the concurrency target for your workload.",
+    icon: {
+      file: ServerPlusIcon,
+      color: "text-green-600",
+    },
+    link: {
+      text: "Set autoscaling limits",
+      href: "/docs/02-deployment/10-scaling-services/#scaling-up",
+    },
+  },
+  {
+    title: "Endpoint auth & controls",
+    description:
+      "Authentication required by default. On each instance, lvx-auth proxy checks the key, enforces its rate limit, and rejects oversized requests before they reach your model. LVX Deploy provides convenient tools for key creation, rotation, and revocation.",
+    icon: { file: RotateCCWKeyIcon, color: "text-yellow-600" },
+    link: {
+      text: "Rotate or revoke API keys",
+      href: "/docs/03-guides/keys-and-auth/#commands",
+    },
+  },
+  {
+    title: "DDoS protection",
+    description:
+      "Easily opt-in to AWS WAF to help protect your inference endpoints from HTTP request floods. Per-IP request limit and AWS-managed rules are configured on your project’s load balancer to filter common web attacks before they reach your services.",
+    icon: { file: ShieldCheckIcon, color: "text-blue-600" },
+    link: {
+      text: "Enable AWS WAF",
+      href: "/docs/03-guides/aws-waf-edge/",
+    },
+  },
+  {
+    title: "Inference usage logs",
+    description:
+      "See which API key made a request, how long it took, and whether it succeeded. LVX Deploy sends these details to CloudWatch in your AWS account and keeps them for seven days by default.",
+    icon: { file: LogsIcon, color: "text-cyan-600" },
+    link: {
+      text: "Find and query usage logs",
+      href: "/docs/03-guides/inference-usage-logging/#where-the-logs-live",
+    },
+  },
+];
+---
+
+<section class="pageContainer" aria-labelledby="features">
+  <h2 id="features" class="mx-auto mb-12 max-w-4xl text-center text-balance">
+    Go from model to API endpoint with{" "}
+    <span class="gradientText">essentials built in</span>
+  </h2>
+  <ul class="grid list-none gap-y-10 p-0 md:grid-cols-2 md:gap-10 xl:grid-cols-3">
+    {features.map((feature) => (
+      <li class="flex gap-8 md:flex-col md:gap-0">
+        <feature.icon.file
+          aria-hidden="true"
+          focusable="false"
+          class:list={["h-16 w-16 shrink-0 md:mb-4", feature.icon.color]}
+        />
+        <div>
+          <h3 class="mb-2 text-lg">{feature.title}</h3>
+          <p set:html={feature.description} class="text-balance" />
+          <a href={feature.link.href}>
+            {feature.link.text} <span aria-hidden="true">↗</span>
+          </a>
+        </div>
+      </li>
+    ))}
+  </ul>
+</section>

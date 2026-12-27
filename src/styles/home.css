@@ -1,0 +1,153 @@
+@layer theme, base, components, utilities;
+
+@import "tailwindcss/theme.css" layer(theme);
+@import "tailwindcss/utilities.css" layer(utilities);
+@import "./shared.css";
+
+@layer base {
+  body {
+    @apply m-0 bg-lvx-page font-sans text-mauve-200 antialiased;
+  }
+
+  a {
+    @apply text-purple-300 no-underline;
+  }
+
+  a:hover {
+    @apply underline;
+  }
+
+  h2 {
+    @apply mt-0 mb-6 text-4xl font-semibold text-balance sm:text-5xl;
+  }
+
+  h3 {
+    @apply mt-0 mb-2 text-xl font-semibold text-mauve-200;
+  }
+
+  h4 {
+    @apply mt-0 mb-2 text-lg font-semibold;
+  }
+
+  p {
+    @apply mt-0 mb-8 leading-6;
+  }
+
+  .eyebrow {
+    @apply font-mono text-xs text-(--accent);
+  }
+
+  .gradientText {
+    @apply bg-(image:--lvx-gradient) bg-clip-text text-transparent;
+  }
+
+  .bottomBorder {
+    @apply border-b border-(--line);
+  }
+
+  section.pageContainer {
+    @apply pageContainer py-16 md:py-24;
+  }
+}
+
+@layer components {
+  .comparisonTable {
+    @apply my-8 w-full border-collapse border-b border-(--line) text-left leading-6;
+  }
+
+  .comparisonTable thead th:first-child {
+    @apply w-1/5;
+  }
+
+  .comparisonTable thead th:nth-child(2) {
+    @apply w-1/3;
+  }
+
+  .comparisonTable tbody tr {
+    @apply border-t border-(--line) max-md:grid max-md:gap-2 max-md:py-5;
+  }
+
+  .comparisonTable td:first-of-type {
+    @apply text-mauve-300;
+  }
+
+  .comparisonTable td > span {
+    @apply mr-2 font-semibold;
+  }
+
+  .comparisonTable :is(th, td) {
+    @apply p-0 align-top md:py-4;
+  }
+
+  .comparisonTable :is(th, td):not(:last-child) {
+    @apply md:pr-[clamp(1rem,2vw,2rem)];
+  }
+
+  .estimateDetails {
+    @apply box-border max-h-[calc(100dvh-2rem)] w-md max-w-[calc(100vw-2rem)] overflow-auto border border-(--border) bg-black p-6 text-mauve-200 shadow-[12px_12px_0_#66445533];
+  }
+
+  .estimateDetails p {
+    @apply mb-0 text-sm leading-6 text-pretty text-mauve-300;
+  }
+
+  .estimateDetails button {
+    @apply size-8 shrink-0 cursor-pointer border-0 bg-transparent p-0 text-2xl text-purple-300 hover:text-white focus-visible:outline-2 focus-visible:outline-(--accent);
+  }
+
+  @media (min-width: 60rem) {
+    @supports (position-area: bottom) {
+      .estimateDetails {
+        inset: auto;
+        position-area: bottom;
+        position-try-fallbacks: flip-block;
+        margin-block: 0.5rem;
+      }
+    }
+  }
+
+  .ctaButton {
+    @apply inline-flex items-center border px-6 py-3 text-lg font-semibold no-underline! transition-shadow;
+  }
+
+  .ctaButton:hover {
+    @apply shadow-[inset_0_0_20px_5px_#ff11ff33];
+  }
+
+  .ctaButtonPrimary {
+    @apply justify-between gap-4 border-transparent text-(--fg)!;
+    background:
+      linear-gradient(var(--bg), var(--bg)) padding-box,
+      var(--lvx-gradient) border-box;
+  }
+}
+
+:root {
+  --accent: #ff0;
+  --link: #ff4d80;
+  --bg: #111;
+  --border: #645;
+  --fg: #eee;
+  --line: #333;
+  --mono: "SFMono-Regular", Consolas, "Liberation Mono", monospace;
+  --muted: var(--color-gray-400);
+  --page-gutter: 48px;
+}
+
+@media (max-width: 1100px) {
+  :root {
+    --page-gutter: 32px;
+  }
+}
+
+@media (max-width: 540px) {
+  :root {
+    --page-gutter: 20px;
+  }
+}
+
+@utility pageContainer {
+  width: calc(100% - 2 * var(--page-gutter));
+  max-width: 1240px;
+  margin-inline: auto;
+}

@@ -1,0 +1,29 @@
+---
+import { Icon } from "@astrojs/starlight/components";
+import source from "../../../docs-source.json";
+---
+
+<a href={source.browserUrl} rel="me">
+  <Icon name="github" />
+  GitHub
+</a>
+
+<style>
+  a {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.5em;
+    margin: -0.5em;
+    color: var(--lvx-nav-link);
+    text-decoration: none;
+  }
+
+  a:is(:hover, :focus-visible) {
+    text-decoration: underline;
+  }
+
+  a > :global(svg) {
+    flex-shrink: 0;
+  }
+</style>

@@ -1,0 +1,129 @@
+---
+const operations = [
+  {
+    task: "Blue/green deployment",
+    tools:
+      "Provision a second GPU fleet and target group, then check instance health.",
+    outcome:
+      "Runs the replacement service alongside the original. Check that the new instances are healthy before switching traffic.",
+    guide: "/docs/03-guides/endpoint-service-cutover/#steps",
+  },
+  {
+    task: "Endpoint switchover",
+    tools:
+      "Verify access policies and update the load balancer’s listener rule.",
+    outcome:
+      "Checks the new service’s auth policy before routing traffic to it. The URL and keys stay the same. Plan for retries during the switch.",
+    guide: "/docs/03-guides/endpoint-service-cutover/",
+  },
+  {
+    task: "Key management",
+    tools: "Maintain gateway policies and per-client rate limits.",
+    outcome:
+      "Lets you edit or revoke individual keys. Each instance enforces its own per-key request limits.",
+    guide: "/docs/03-guides/keys-and-auth/",
+  },
+  {
+    task: "Key rotation",
+    tools:
+      "Replace the token and distribute the updated policy across the fleet.",
+    outcome:
+      "Replaces the token on deploy while keeping the key ID and endpoint. You update clients with the new token.",
+    guide: "/docs/02-deployment/07-keys/#key-rotation",
+  },
+  {
+    task: "Build credentials",
+    tools: "Store registry credentials and update them on build workers.",
+    outcome:
+      "Stores Docker Hub and Hugging Face tokens in AWS Secrets Manager. You can refresh either token without putting it in the plan.",
+    guide: "/docs/03-guides/project-credentials/",
+  },
+  {
+    task: "HTTPS and custom domains",
+    tools: "Request a certificate and configure DNS and HTTPS listeners.",
+    outcome:
+      "Requests a certificate, configures HTTPS and prints the DNS records for you to add.",
+    guide: "/docs/02-deployment/06-endpoints/#https-with-a-custom-hostname",
+  },
+  {
+    task: "Traffic filtering",
+    tools: "Create AWS WAF rules and attach them to the load balancer.",
+    outcome:
+      "Optionally applies per-IP rate limits and AWS managed rules before traffic reaches the GPU fleet.",
+    guide: "/docs/03-guides/aws-waf-edge/",
+  },
+  {
+    task: "Usage logging",
+    tools: "Instrument requests and ship usage events to CloudWatch.",
+    outcome:
+      "Sends key IDs, response times and request outcomes to CloudWatch with seven days of retention by default.",
+    guide: "/docs/03-guides/inference-usage-logging/",
+  },
+  {
+    task: "Service autoscaling",
+    tools: "Publish concurrency metrics and configure EC2 scaling policies.",
+    outcome:
+      "Adjusts capacity within your limits based on the average number of in-flight chat requests per healthy instance. Tune the concurrency target for your workload.",
+    guide: "/docs/03-guides/service-autoscaling/",
+  },
+  {
+    task: "Scale to zero and restart",
+    tools: "Script fleet shutdown and restart using the saved image.",
+    outcome:
+      "Stops GPU instances on request and restores them from the same image. The endpoint and keys stay configured.",
+    guide: "/docs/02-deployment/10-scaling-services/",
+  },
+  {
+    task: "Idle network costs",
+    tools: "Remove and recreate the network edge while preserving the VPC.",
+    outcome:
+      "Lets you remove the load balancer and NAT gateways once all services reach zero. Restoring the edge gives the load balancer a new DNS name.",
+    guide:
+      "/docs/03-guides/network-foundation-and-edge/#disable-and-restore-the-edge",
+  },
+  {
+    task: "Resource audits",
+    tools:
+      "Compare tagged AWS resources with deployment state and script cleanup.",
+    outcome:
+      "Finds orphaned project resources and previews what you can remove before you confirm deletion.",
+    guide: "/docs/02-deployment/11-audit-and-prune/",
+  },
+];
+---
+
+<table class="comparisonTable">
+  <caption class="sr-only">
+    Maintaining an AWS inference pipeline yourself or with LVX Deploy
+  </caption>
+  <thead class="max-md:sr-only">
+    <tr>
+      <th scope="col">Task</th>
+      <th scope="col">Build it yourself</th>
+      <th scope="col">
+        <span class="gradientText">LVX Deploy</span>
+      </th>
+    </tr>
+  </thead>
+  <tbody>
+    {operations.map(({ task, tools, outcome, guide }) => (
+      <tr>
+        <th scope="row">
+          <a href={guide}>{task}</a>
+        </th>
+        <td>
+          <span class="md:hidden" aria-hidden="true">
+            Build it yourself
+          </span>
+          {tools}
+        </td>
+        <td>
+          <span class="gradientText md:hidden" aria-hidden="true">
+            LVX Deploy
+          </span>
+          {outcome}
+        </td>
+      </tr>
+    ))}
+  </tbody>
+</table>

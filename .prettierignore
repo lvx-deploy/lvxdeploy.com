@@ -1,0 +1,6 @@
+/src/content/docs/docs/
+/public/docs-assets/
+/public/docs-source.json
+/.astro/
+/.cache/
+/dist/

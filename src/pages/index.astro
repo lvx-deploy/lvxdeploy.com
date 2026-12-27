@@ -1,0 +1,30 @@
+---
+import MarketingLayout from "../layouts/MarketingLayout.astro";
+import SectionHero from "../components/home/SectionHero.astro";
+import SectionCloudProviders from "../components/home/SectionCloudProviders.astro";
+import SectionTestedModels from "../components/home/SectionTestedModels.astro";
+import SectionFeatures from "../components/home/SectionFeatures.astro";
+import SectionConcepts from "../components/home/SectionConcepts.astro";
+import SectionLifecycle from "../components/home/SectionLifecycle.astro";
+import SectionContribute from "../components/home/SectionContribute.astro";
+import SectionFAQ from "../components/home/SectionFAQ.astro";
+import SectionCTA from "../components/shared/SectionCTA.astro";
+
+const description =
+  "Deploy compatible Hugging Face language models in your own AWS account. Serve text generation through authenticated APIs powered by vLLM.";
+---
+
+<MarketingLayout
+  title="LVX Deploy — Your model. Your AWS. One CLI."
+  description={description}
+>
+  <SectionHero />
+  <SectionCloudProviders />
+  <SectionTestedModels />
+  <SectionFeatures />
+  <SectionConcepts />
+  <SectionLifecycle />
+  <SectionContribute />
+  <SectionCTA />
+  <SectionFAQ />
+</MarketingLayout>

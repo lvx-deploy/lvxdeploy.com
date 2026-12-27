@@ -1,0 +1,29 @@
+---
+import LVXDeployLogo from "../shared/LVXDeployLogo.astro";
+import MarketingNav from "./MarketingNav.astro";
+import source from "../../../docs-source.json";
+---
+
+<footer class="pageContainer pt-16 pb-8">
+  <div class="mb-6 flex flex-wrap items-center justify-between gap-6">
+    <LVXDeployLogo />
+
+    <MarketingNav label="Footer navigation" />
+  </div>
+  <div class="m-0 flex flex-wrap items-center gap-2 text-sm text-(--muted)">
+    <span>LVX Deploy CLI</span>
+    &bullet;
+    <span>© 2026 Lucas Verdante</span>
+    &bullet;
+    <a
+      class="inline-flex items-center"
+      href={`${source.browserUrl}/blob/${source.ref}/LICENSE`}
+    >
+      <img
+        class="block h-5 w-auto"
+        src="https://img.shields.io/badge/License-Apache_2.0-blue.svg"
+        alt="License: Apache 2.0"
+      />
+    </a>
+  </div>
+</footer>

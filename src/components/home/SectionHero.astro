@@ -1,0 +1,109 @@
+---
+import GitHubIcon from "../../assets/icons/github.svg";
+import TerminalWindow from "../terminal/TerminalWindow.astro";
+import type { TerminalEntry } from "../terminal/terminal-transcript";
+import source from "../../../docs-source.json";
+
+const quickStart = "/docs/01-getting-started/03-quick-start/";
+
+const transcript = [
+  { kind: "note", text: "# Build an image" },
+  {
+    kind: "command",
+    text: "lvx image add Qwen/Qwen2.5-0.5B-Instruct --name my-qwen-img",
+  },
+  { kind: "note", text: "" },
+  { kind: "command", text: "lvx plan # optionally preview your changes" },
+  {
+    kind: "command",
+    text: "lvx deploy # Wait for the image build to finish before continuing",
+  },
+  { kind: "note", text: "" },
+  { kind: "note", text: "# Add public network edge" },
+  { kind: "command", text: "lvx network edge add" },
+  { kind: "note", text: "" },
+  {
+    kind: "note",
+    text: "# Add a service, endpoint, and key, then deploy again",
+  },
+  {
+    kind: "command",
+    text: "lvx service add my-qwen-img --name my-qwen-service --instance-type g5.xlarge",
+  },
+  {
+    kind: "command",
+    text: "lvx endpoint add my-qwen-service --name my-qwen-endpoint",
+  },
+  { kind: "command", text: "lvx key add my-qwen-endpoint --name my-qwen-key" },
+  { kind: "note", text: "" },
+  { kind: "command", text: "lvx deploy" },
+  { kind: "note", text: "" },
+  {
+    kind: "note",
+    text: "# After deployment, enter the API key at the prompt",
+  },
+  {
+    kind: "command",
+    text: `printf 'API key: ' && read -rs API_KEY && printf '\\n'`,
+  },
+  {
+    kind: "command",
+    text: `curl http://your-network-edge-alb-12345678.us-west-2.elb.amazonaws.com/v1/chat/completions \\
+  -H "Authorization: Bearer $API_KEY" \\
+  -H "Content-Type: application/json" \\
+  -d '{
+    "messages": [{"role": "user", "content": "Hello world!"}],
+    "max_tokens": 64
+  }'`,
+  },
+] satisfies TerminalEntry[];
+---
+
+<section
+  class="pageContainer grid grid-cols-1 items-center gap-10 md:grid-cols-2 lg:gap-20"
+  aria-labelledby="hero"
+>
+  <div class="min-sm:mb-40">
+    <h1
+      id="hero"
+      class="text-7xl font-bold max-sm:text-[min(16vw,4.5rem)] max-sm:leading-none md:text-6xl lg:text-7xl"
+    >
+      Your model
+      <br />
+      Your cloud
+      <br />
+      <span class="gradientText">One CLI</span>
+    </h1>
+    <p class="mb-4 text-xl leading-7 font-semibold text-pretty">
+      LVX Deploy is an open-source deployment engine for running inference
+      pipelines in <span class="gradientText">your cloud</span>.
+    </p>
+    <p class="m-0 text-mauve-300 max-[360px]:text-sm">
+      No Kubernetes. No control plane to host.{" "}
+      <span class="whitespace-nowrap">No LVX account required.</span>
+    </p>
+    <div class="my-12 flex flex-wrap items-center gap-6">
+      <a class="ctaButton ctaButtonPrimary" href={quickStart}>
+        Get started <span aria-hidden="true">↗</span>
+      </a>
+      <a
+        class="ctaButton gap-2 border-mauve-400"
+        href={source.browserUrl}
+        target="_blank"
+      >
+        <GitHubIcon /> View on GitHub
+      </a>
+    </div>
+  </div>
+  <div>
+    <div class="mb-4">
+      <TerminalWindow transcript={transcript} />
+    </div>
+
+    <small>
+      A condensed preview of the workflow. Setup is required. Image build and
+      service creation can take 30+ minutes each. Use the HTTP example only for
+      non-sensitive tests.
+    </small>
+  </div>
+</section>

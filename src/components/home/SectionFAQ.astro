@@ -1,0 +1,85 @@
+---
+const faqs = [
+  {
+    question: "What’s required to get started?",
+    answer:
+      'Build the CLI from source with Git and Go 1.27.5 or later. You’ll need an AWS account and Docker Hub credentials to pull runtime images. With permission to create a CloudFormation stack and IAM resources, run <code>lvx project bootstrap</code> to create the role LVX uses for deployments. See the <a href="/docs/01-getting-started/02-install-lvx-deploy-cli/">installation guide</a> and <a href="/docs/02-deployment/02-project-cloud-bootstrap/">bootstrap guide</a>.',
+  },
+  {
+    question: "Which models can I deploy?",
+    answer:
+      'You can deploy compatible text-generation models hosted on Hugging Face. Start with a model tagged <code>text-generation</code> that works with your chosen vLLM version and fits on a single NVIDIA GPU in AWS. See <a href="/docs/05-references/tested-deployments/">tested model and GPU combinations</a> for recorded results and <a href="/docs/03-guides/supported-inference/">supported inference</a> for model requirements and exceptions.',
+  },
+  {
+    question: "What cloud providers are supported?",
+    answer:
+      'You can currently deploy to your own AWS account. Integrations with RunPod, Microsoft Azure, and Google Cloud are planned. See <a href="/docs/03-guides/supported-inference/">supported inference</a> for the current requirements.',
+  },
+  {
+    question: "Why does LVX Deploy focus on language models?",
+    answer:
+      'Text generation is the current focus for applications like chat and summarization. Using Hugging Face as the model source and vLLM as the runtime on AWS gives LVX Deploy one deployment workflow to test and document, from model download to an authenticated API. Embeddings, reranking, and multimodal inputs are outside the current scope. See <a href="/docs/03-guides/supported-inference/">supported inference</a> for the full list of requirements and limits.',
+  },
+  {
+    question: "What workloads are a good fit for LVX Deploy?",
+    answer:
+      'LVX Deploy is a good fit for sustained traffic, like a service that summarizes documents all day. You pay AWS for the time your GPU instances run, including idle time, plus storage and networking. A steady workload spreads those costs across more requests. For occasional chats or short bursts, a hosted model API such as Claude or an <a href="https://aws.amazon.com/bedrock/pricing/">Amazon Bedrock on-demand model</a> may cost less: you pay for the input and output tokens you use. With LVX, sudden spikes depend on capacity you already have running because new instances can take minutes to load the model. See the <a href="/docs/03-guides/service-autoscaling/">service autoscaling guide</a>.',
+  },
+  {
+    question: "What will AWS charge me for?",
+    answer:
+      'AWS bills your account for the resources you use, including GPU instances, image-build workers, load balancing, NAT, storage, and logging. Costs vary by region and usage. Review the <a href="/docs/02-deployment/10-scaling-services/">idle cost guide</a> before deploying.',
+  },
+  {
+    question: "How can I minimize costs when I’m not using it?",
+    answer:
+      'Set the service’s minimum and maximum instance counts to zero and deploy the change to stop GPU instances. Once all services are scaled down, you can also disable the network edge to remove load balancer and NAT costs. Images and keys remain available for later, but retained resources can still incur charges. See <a href="/docs/02-deployment/10-scaling-services/">reducing idle costs</a>.',
+  },
+  {
+    question: "How do I clean up after an experiment?",
+    answer:
+      'Use <code>lvx project delete --cascade</code> to plan the removal of the whole project. Review the resources with <code>lvx plan</code>. When you’re ready, apply the teardown with <code>lvx deploy --keep-local-files</code> to retain the state needed for an audit. Run <code>lvx project audit</code> to find orphaned project resources, then review the results before removing them with <code>lvx project prune</code>. See the guides to <a href="/docs/02-deployment/12-project-teardown/">project teardown</a> and <a href="/docs/02-deployment/11-audit-and-prune/">auditing and pruning</a>.',
+  },
+  {
+    question: "Is LVX Deploy ready for production?",
+    answer:
+      'LVX Deploy is pre-release. Before serving production traffic, test your model and API behavior, validate capacity under representative load, and configure <a href="/docs/03-guides/abuse-protection/">endpoint protection</a>. Review the <a href="/docs/03-guides/supported-inference/">current requirements and limitations</a> for your deployment.',
+  },
+];
+---
+
+<section
+  class="pageContainer grid py-20 md:grid-cols-3 md:gap-x-10 lg:gap-x-20"
+  aria-labelledby="faq"
+>
+  <h2 id="faq">FAQs</h2>
+  <div class="md:col-span-2">
+    {faqs.map((faq) => (
+      <details class="border-b border-(--line) first:border-t">
+        <summary class="relative cursor-pointer list-none py-6 font-semibold">
+          {faq.question}
+        </summary>
+        <p class="mt-0 mb-6" set:html={faq.answer} />
+      </details>
+    ))}
+  </div>
+</section>
+
+<style>
+  summary::-webkit-details-marker {
+    display: none;
+  }
+
+  summary::after {
+    position: absolute;
+    right: 0;
+    color: var(--accent);
+    font-family: var(--mono);
+    font-size: 20px;
+    content: "+";
+  }
+
+  details[open] summary::after {
+    content: "−";
+  }
+</style>
