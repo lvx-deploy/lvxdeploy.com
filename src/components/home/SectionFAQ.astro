@@ -3,7 +3,7 @@ const faqs = [
   {
     question: "What’s required to get started?",
     answer:
-      'Build the CLI from source with Git and Go 1.27.5 or later. You’ll need an AWS account and Docker Hub credentials to pull runtime images. With permission to create a CloudFormation stack and IAM resources, run <code>lvx project bootstrap</code> to create the role LVX uses for deployments. See the <a href="/docs/01-getting-started/02-install-lvx-deploy-cli/">installation guide</a> and <a href="/docs/02-deployment/02-project-cloud-bootstrap/">bootstrap guide</a>.',
+      'On macOS (Apple silicon or Intel) or Linux (x86-64), run <code>brew install lvx-deploy/tap/lvx</code> with Homebrew. For direct downloads and source builds, see the <a href="/docs/01-getting-started/02-install-lvx-deploy-cli/">installation guide</a>. To deploy, you’ll need an AWS account, permission to create a CloudFormation stack and IAM resources, and Docker Hub credentials. Follow the <a href="/docs/02-deployment/02-project-cloud-bootstrap/">bootstrap guide</a>.',
   },
   {
     question: "Which models can I deploy?",
@@ -43,7 +43,7 @@ const faqs = [
   {
     question: "Is LVX Deploy ready for production?",
     answer:
-      'LVX Deploy is pre-release. Before serving production traffic, test your model and API behavior, validate capacity under representative load, and configure <a href="/docs/03-guides/abuse-protection/">endpoint protection</a>. Review the <a href="/docs/03-guides/supported-inference/">current requirements and limitations</a> for your deployment.',
+      'LVX Deploy is early in development. Before serving production traffic, test your model and API behavior, validate capacity under representative load, and configure <a href="/docs/03-guides/abuse-protection/">endpoint protection</a>. Review the <a href="/docs/03-guides/supported-inference/">current requirements and limitations</a> for your deployment.',
   },
 ];
 ---
