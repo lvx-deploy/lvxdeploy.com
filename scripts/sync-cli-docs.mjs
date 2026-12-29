@@ -17,8 +17,36 @@ function walk(node, callback) {
   for (const child of node.children ?? []) walk(child, callback);
 }
 
+const sentences = new Intl.Segmenter('en', { granularity: 'sentence' });
+const descriptionLimit = 160;
+
 function textContent(node) {
-  return node.value ?? (node.children ?? []).map(textContent).join('');
+  if (node.type === 'text' || node.type === 'inlineCode') return node.value;
+  if (node.type === 'break') return ' ';
+  return (node.children ?? []).map(textContent).join('');
+}
+
+function introductoryDescription(tree) {
+  for (const node of tree.children) {
+    if (node.type !== 'paragraph') continue;
+    // Skip standalone badges and navigation links before the introduction.
+    if (node.children.every(child => ['link', 'linkReference', 'image', 'imageReference'].includes(child.type)
+      || (child.type === 'text' && !/\p{L}/u.test(child.value)))) continue;
+    const text = textContent(node).replace(/\s+/g, ' ').trim();
+    if (!text) continue;
+    if (text.length <= descriptionLimit) return text;
+
+    // Prefer complete sentences, including when model names contain periods.
+    let summary = '';
+    for (const { index, segment } of sentences.segment(text)) {
+      const candidate = text.slice(0, index + segment.length).trimEnd();
+      if (candidate.length > descriptionLimit) break;
+      summary = candidate;
+    }
+    if (summary) return summary;
+    const end = text.lastIndexOf(' ', descriptionLimit - 1);
+    if (end > 0) return text.slice(0, end) + '…';
+  }
 }
 
 function git(directory, ...args) {
@@ -67,13 +95,14 @@ export function pageRoutes(sourceRoot, homePage) {
 
 // Parse Markdown so code blocks, inline code, reference links, and GFM tables
 // retain their meaning. Only actual link/image destinations are rewritten.
-export function transformDocument(content, sourceFile, { sourceRoot, routes, browserUrl, commit, editBranch }) {
+export function transformDocument(content, sourceFile, { sourceRoot, routes, browserUrl, commit, editBranch, descriptionOverride }) {
   const tree = markdown.parse(content);
   const first = tree.children[0];
   const hasTitle = first?.type === 'heading' && first.depth === 1;
   const title = hasTitle ? textContent(first) : path.basename(sourceFile, '.md')
     .replace(/[-_]/g, ' ').replace(/\b\w/g, (letter) => letter.toUpperCase());
   if (hasTitle) tree.children.shift();
+  const description = descriptionOverride?.trim() || introductoryDescription(tree);
   const assets = new Map();
   const missingNodes = new Set();
   const missingReferences = new Set();
@@ -133,8 +162,13 @@ export function transformDocument(content, sourceFile, { sourceRoot, routes, bro
   }
   removeMissing(tree);
   const editUrl = `${browserUrl}/edit/${encodePath(editBranch)}/${encodePath(sourceFile)}`;
+  const frontmatter = [
+    `title: ${JSON.stringify(title)}`,
+    description && `description: ${JSON.stringify(description)}`,
+    `editUrl: ${JSON.stringify(editUrl)}`,
+  ].filter(Boolean).join('\n');
   return {
-    content: `---\ntitle: ${JSON.stringify(title)}\neditUrl: ${JSON.stringify(editUrl)}\n---\n\n<!-- Generated from the CLI repository. Edit the source, then run pnpm docs:sync. -->\n\n${markdown.stringify(tree)}`,
+    content: `---\n${frontmatter}\n---\n\n<!-- Generated from the CLI repository. Edit the source, then run pnpm docs:sync. -->\n\n${markdown.stringify(tree)}`,
     assets,
   };
 }
@@ -165,6 +199,8 @@ export function resolveSource(config, { root = siteRoot, env = process.env, remo
 
 export function syncDocs({ root = siteRoot, env = process.env, remote = false } = {}) {
   const config = JSON.parse(readFileSync(path.join(root, 'docs-source.json'), 'utf8'));
+  const overridesFile = path.join(root, 'docs-descriptions.json');
+  const overrides = existsSync(overridesFile) ? JSON.parse(readFileSync(overridesFile, 'utf8')) : {};
   const source = resolveSource(config, { root, env, remote });
   const routes = pageRoutes(source.directory, config.homePage);
   const documents = [];
@@ -173,6 +209,7 @@ export function syncDocs({ root = siteRoot, env = process.env, remote = false } 
     const result = transformDocument(readFileSync(path.join(source.directory, sourceFile), 'utf8'), sourceFile, {
       sourceRoot: source.directory, routes, browserUrl: config.browserUrl,
       commit: source.commit, editBranch: config.editBranch,
+      descriptionOverride: overrides[sourceFile],
     });
     documents.push({ route, content: result.content });
     for (const [relative, absolute] of result.assets) assets.set(relative, absolute);

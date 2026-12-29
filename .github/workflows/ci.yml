@@ -29,14 +29,29 @@ jobs:
       - run: pnpm install --frozen-lockfile
       - run: pnpm test
       - run: pnpm build:release
-      - name: Verify published documentation source
+      - name: Verify published documentation source and descriptions
         run: |
           node --input-type=commonjs <<'NODE'
           const assert = require('node:assert/strict');
+          const { globSync, readFileSync } = require('node:fs');
           const source = require('./docs-source.json');
           const built = require('./dist/docs-source.json');
           assert.equal(built.repository, source.browserUrl);
           assert.equal(built.commit, source.ref);
           assert.equal(built.dirty, false);
           assert.ok(built.files.includes('docs/index.md'));
+          for (const file of Object.keys(require('./docs-descriptions.json'))) {
+            assert.ok(built.files.includes(file), `Unused description override for ${file}`);
+          }
+          const descriptions = new Map();
+          for (const file of globSync('src/content/docs/docs/**/*.md')) {
+            const frontmatter = readFileSync(file, 'utf8').split('\n---\n', 1)[0];
+            const field = frontmatter.match(/^description: (.+)$/m);
+            assert.ok(field, `Missing description in ${file}`);
+            const description = JSON.parse(field[1]).trim();
+            assert.ok(description, `Empty description in ${file}`);
+            assert.ok(!descriptions.has(description), `Duplicate description in ${file} and ${descriptions.get(description)}`);
+            descriptions.set(description, file);
+          }
+          assert.equal(descriptions.size, built.files.length);
           NODE
