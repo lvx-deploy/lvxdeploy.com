@@ -24,6 +24,36 @@ function options(root) {
   return { sourceRoot: root, routes: pageRoutes(root), browserUrl: 'https://github.com/example/cli', commit: 'a'.repeat(40), editBranch: 'main' };
 }
 
+test('describes the first prose paragraph using readable Markdown text', (t) => {
+  const content = [
+    '# Setup', '![Diagram](diagram.svg)', '[Home](../README.md) | [Login](#login)',
+    '## Login', '```sh\nlvx --help\n```',
+    'Run **`lvx plan`** with [AWS](https://aws.amazon.com/)  \ncredentials.\nCheck the "Region" field.',
+    'More information.',
+  ].join('\n\n');
+  const result = transformDocument(content, 'docs/03-guides/setup.md', options(fixture(t)));
+  const description = JSON.parse(result.content.match(/^description: (.+)$/m)[1]);
+  assert.equal(description, 'Run lvx plan with AWS credentials. Check the "Region" field.');
+  assert.match(result.content, /\[AWS\]\(https:\/\/aws.amazon.com\/\)/);
+});
+
+test('keeps whole sentences and shortens long opening sentences at word boundaries', (t) => {
+  const config = options(fixture(t));
+  const describe = (text) => {
+    const result = transformDocument(text, 'docs/03-guides/setup.md', config);
+    return JSON.parse(result.content.match(/^description: (.+)$/m)[1]);
+  };
+  const start = 'Deploy Qwen2.5-0.5B. Send a chat request.';
+  assert.equal(describe(start + ' ' + 'More details '.repeat(20)), start);
+  assert.equal(describe('Deployment '.repeat(20)), 'Deployment '.repeat(14).trimEnd() + '…');
+});
+
+test('leaves the Starlight fallback in place when there is no prose', (t) => {
+  const content = '# Setup\n\n![Diagram](diagram.svg)\n\n```sh\nlvx plan\n```';
+  const result = transformDocument(content, 'docs/03-guides/setup.md', options(fixture(t)));
+  assert.doesNotMatch(result.content, /^description:/m);
+});
+
 test('imports only public sections and maps the docs index', (t) => {
   const routes = pageRoutes(fixture(t));
   assert.equal(routes.get('docs/README.md'), '/docs/');
@@ -135,10 +165,13 @@ test('an explicit local checkout includes uncommitted edits, including in CI', (
   const site = path.join(source, 'website');
   mkdirSync(site);
   writeFileSync(path.join(site, 'docs-source.json'), JSON.stringify({ repository: 'unused', browserUrl: 'https://github.com/example/cli', ref: 'unused', editBranch: 'main' }));
+  writeFileSync(path.join(site, 'docs-descriptions.json'), JSON.stringify({ 'docs/03-guides/setup.md': 'Custom setup description.' }));
   const manifest = syncDocs({ root: site, env: { CI: 'true', CLI_DOCS_DIR: source } });
   assert.equal(manifest.commit, commit);
   assert.equal(manifest.dirty, true);
-  assert.match(readFileSync(path.join(site, 'src/content/docs/docs/03-guides/setup.md'), 'utf8'), /Local edit/);
+  const page = readFileSync(path.join(site, 'src/content/docs/docs/03-guides/setup.md'), 'utf8');
+  assert.match(page, /^description: "Custom setup description\."$/m);
+  assert.match(page, /Local edit/);
 });
 
 test('local development uses the sibling lvx checkout by default', (t) => {
