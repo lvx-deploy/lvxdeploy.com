@@ -2,7 +2,6 @@
 import Asterisk from "./Asterisk.astro";
 import SetupComparisonTable from "./SetupComparisonTable.astro";
 import OperationsComparisonTable from "./OperationsComparisonTable.astro";
-import { buildTime, setupTime } from "./setup-comparison";
 
 const setupTitle = "How we estimate setup time";
 ---
@@ -24,8 +23,9 @@ const setupTitle = "How we estimate setup time";
     <Asterisk target="estimate-details" label={setupTitle} />
   </h3>
   <p aria-describedby="estimate-note">
-    Even with AI we estimate <strong>{buildTime}</strong> of hands-on work to
-    build a new pipeline vs <strong>{setupTime}</strong> to set up LVX Deploy.
+    Even with AI you're looking at <strong>hours or days</strong> of hands-on
+    work to build a new pipeline vs <strong>15–30 minutes</strong> to set up LVX
+    Deploy.
   </p>
   <div
     id="estimate-details"

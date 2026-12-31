@@ -22,7 +22,7 @@ const transcript = [
 ---
 
 <section
-  class="pageContainer grid items-center gap-12 lg:grid-cols-2 lg:gap-20"
+  class="pageContainer grid items-center gap-x-12 lg:grid-cols-2 lg:gap-x-20"
   aria-labelledby="why"
 >
   <div>
@@ -41,10 +41,10 @@ const transcript = [
     </h3>
     <p class="max-w-xl">
       LVX Deploy is an open-source deployment engine for building and running
-      reusable inference pipelines on AWS. With the <code>lvx</code> CLI,
-      you choose a compatible text-generation model, GPU and access controls.
-      The engine builds the image, starts the service and exposes an
-      authenticated vLLM API in your own AWS account.
+      reusable inference pipelines on AWS. With the <code>lvx</code> CLI, you
+      choose a compatible text-generation model, GPU and access controls. The
+      engine builds the image, starts the service and exposes an authenticated
+      vLLM API in your own AWS account.
     </p>
   </div>
   <div class="min-w-0 [&_.terminal-command]:max-w-[calc(100%-2ch)] [&_.terminal-command]:wrap-anywhere [&_pre]:whitespace-pre-wrap">
@@ -52,7 +52,7 @@ const transcript = [
       transcript={transcript}
       label="Plan and deploy an authenticated model API after project setup"
     />
-    <p class="mt-6 mb-0 text-sm text-mauve-300">
+    <p class="mt-6 text-sm text-mauve-300">
       Example after{" "}
       <a href="/docs/01-getting-started/03-quick-start/">project setup</a>. AWS
       charges apply. The default URL uses HTTP.{" "}

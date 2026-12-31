@@ -62,6 +62,19 @@ Each sync replaces `src/content/docs/docs/`, `public/docs-assets/`, and
 `public/docs-source.json`. Edit the original source files. Git ignores the
 generated copies.
 
+## Documentation descriptions
+
+The importer uses the first prose paragraph of each guide for search and social
+previews. It keeps link labels and inline code as plain text, favors complete
+sentences, and shortens generated descriptions to at most 160 characters.
+Starlight uses the site description when a guide has no suitable paragraph.
+
+If a summary needs more context, add a plain-text description to
+[`docs-descriptions.json`](docs-descriptions.json) using the guide's path in
+the CLI repository, such as `docs/03-guides/deploy-resume.md`. Run
+`pnpm docs:sync` to preview the change. CI checks the pinned guides for missing
+or duplicate descriptions and reports overrides that no longer match a guide.
+
 ## Test and build
 
 ```sh

@@ -115,6 +115,9 @@ const terminalTransformers: ComponentProps<typeof Code>["transformers"] = [
   .terminal-screen {
     position: relative;
     font-family: var(--mono);
+    /* Keep iOS Safari from resizing lines as the typing animation changes the text. */
+    -webkit-text-size-adjust: 100%;
+    text-size-adjust: 100%;
   }
 
   .terminal-entry,
